@@ -298,7 +298,7 @@
     /* Game Cards Grid */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 24px;
       margin-bottom: 64px;
     }
@@ -386,6 +386,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       padding-top: 16px;
       border-top: 1px solid var(--line);
     }
@@ -404,19 +406,60 @@
       gap: 9px;
     }
 
-    .card-store-icons {
+    /* Clickable Store Link Buttons */
+    .card-store-links {
       display: flex;
+      align-items: center;
       gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 11.5px;
       font-weight: 600;
     }
 
-    .card-store-icons span {
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 4px;
+    .store-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
       border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    a.store-tag:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .phonepe-tag {
+      color: #5F259F;
+      border-color: #E9D5FF;
+      background: #FAF5FF;
+    }
+
+    .phonepe-tag:hover {
+      background: #F3E8FF;
+      border-color: #C084FC;
+    }
+
+    .amazon-tag {
+      color: #D97706;
+      border-color: #FED7AA;
+      background: #FFFBEB;
+    }
+
+    .amazon-tag:hover {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+    }
+
+    .draft-tag {
+      color: #9CA3AF;
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+      cursor: default;
     }
 
     /* About Strip */
@@ -611,7 +654,7 @@
     </div>
   </section>
 
-  <!-- Games Grid (Pre-rendered with game logos for instantaneous load) -->
+  <!-- Games Grid (Pre-rendered with game logos & direct store links) -->
   <main id="games" class="container">
     <div class="games-grid" id="games-container" aria-live="polite">
 
@@ -630,8 +673,8 @@
           <a href="./games/block-puzzle/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Block Puzzle now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>Amazon</span>
+          <div class="card-store-links">
+            <span class="store-tag draft-tag" title="In review on PhonePe Indus Appstore">&#128241; PhonePe (Draft)</span> <a href="https://www.amazon.com/gp/product/B0HSJT8BJJ" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Block Puzzle on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -651,8 +694,8 @@
           <a href="./games/color-sort/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Color Sort now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/mgsrup3n" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Color Sort on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSJS6GG2" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Color Sort on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -672,8 +715,8 @@
           <a href="./games/memory-match/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Memory Match now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/qe7qckub" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Memory Match on PhonePe Indus Appstore">&#128241; PhonePe</a>
           </div>
         </div>
       </article>
@@ -693,8 +736,8 @@
           <a href="./games/merge-fruits/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Merge Fruits now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/lb1qs6ud" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Merge Fruits on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0H964YLSV" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Merge Fruits on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -714,8 +757,8 @@
           <a href="./games/bubble-shooter/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Bubble Shooter now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/huqn42xv" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Bubble Shooter on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSJS5KB1" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Bubble Shooter on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -735,8 +778,8 @@
           <a href="./games/neon-runner/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Neon Runner now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/wsu3ymj0" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Neon Runner on PhonePe Indus Appstore">&#128241; PhonePe</a>
           </div>
         </div>
       </article>
@@ -756,8 +799,8 @@
           <a href="./games/gk-quiz/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play GK Quiz now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/htnjhj40" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get GK Quiz on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HLMFRK4Y" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get GK Quiz on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -777,8 +820,8 @@
           <a href="./games/movie-quiz/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Movie Quiz now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/1gn4stn9" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Movie Quiz on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSRXDZ2T" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Movie Quiz on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -798,8 +841,8 @@
           <a href="./games/science-quiz/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Science Quiz now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/v875u5xp" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Science Quiz on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSRSKLCT" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Science Quiz on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -819,8 +862,8 @@
           <a href="./games/tech-quiz/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Tech Quiz now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>Amazon</span>
+          <div class="card-store-links">
+            <span class="store-tag draft-tag" title="In review on PhonePe Indus Appstore">&#128241; PhonePe (Draft)</span> <a href="https://www.amazon.com/gp/product/B0HSNMCZ1X" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Tech Quiz on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -840,8 +883,8 @@
           <a href="./games/word-quiz/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Word Quiz now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/jby7vg57" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Word Quiz on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSPMBMGL" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Word Quiz on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -861,8 +904,8 @@
           <a href="./games/coding-puzzles/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Coding Puzzles now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/7lucfs9k" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Coding Puzzles on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0H4ZZYDMF" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Coding Puzzles on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -882,8 +925,8 @@
           <a href="./games/math-adventure/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Math Adventure now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/vqq8azht" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Math Adventure on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSS1TZ9B" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Math Adventure on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -903,8 +946,8 @@
           <a href="./games/shape-colour-learning/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Shape and Colour Learning now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/k948x1hz" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Shape and Colour Learning on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HRWYK6V4" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Shape and Colour Learning on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -924,8 +967,8 @@
           <a href="./games/spelling-bee/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Spelling Bee now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/6hbheded" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Spelling Bee on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSRVSR87" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Spelling Bee on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -945,8 +988,8 @@
           <a href="./games/bubble-wrap-pop/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Bubble Wrap Pop now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/o4z8kud8" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Bubble Wrap Pop on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HNGX1V26" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Bubble Wrap Pop on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -966,8 +1009,8 @@
           <a href="./games/pop-it-fidget/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Pop It Fidget now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/hdut3rrb" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Pop It Fidget on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HPHX4GM9" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Pop It Fidget on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -987,8 +1030,8 @@
           <a href="./games/slime-simulator/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Slime Simulator now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/ontv6enx" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Slime Simulator on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSJ3JZ95" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Slime Simulator on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -1008,8 +1051,8 @@
           <a href="./games/smash-stress-balls/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Smash Stress Balls now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/irw4xleo" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Smash Stress Balls on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HSK5DP5K" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Smash Stress Balls on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
@@ -1029,8 +1072,8 @@
           <a href="./games/zen-sand-garden/index.html" target="_blank" rel="noopener" class="play-btn" aria-label="Play Zen Sand Garden now in a new tab">
             Play Now <span>&rarr;</span>
           </a>
-          <div class="card-store-icons">
-            <span>PhonePe</span> <span>Amazon</span>
+          <div class="card-store-links">
+            <a href="https://indusapp.store/ekhr5wpg" target="_blank" rel="noopener" class="store-tag phonepe-tag" title="Get Zen Sand Garden on PhonePe Indus Appstore">&#128241; PhonePe</a> <a href="https://www.amazon.com/gp/product/B0HNKDG5GR" target="_blank" rel="noopener" class="store-tag amazon-tag" title="Get Zen Sand Garden on Amazon Appstore">&#128722; Amazon</a>
           </div>
         </div>
       </article>
