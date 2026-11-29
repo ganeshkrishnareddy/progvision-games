@@ -1,0 +1,183 @@
+[
+  {
+    "slug": "block-puzzle",
+    "title": "Block Puzzle",
+    "category": "Puzzle",
+    "tagline": "Classic block-fitting puzzle with clean grid mechanics.",
+    "package": "online.progvision.blockpuzzle",
+    "phonepe": null,
+    "amazon": "https://www.amazon.com/gp/product/B0HSJT8BJJ"
+  },
+  {
+    "slug": "color-sort",
+    "title": "Color Sort",
+    "category": "Puzzle",
+    "tagline": "Sort vibrant liquids into matching test tubes.",
+    "package": "online.progvision.colorsort",
+    "phonepe": "https://indusapp.store/mgsrup3n",
+    "amazon": "https://www.amazon.com/gp/product/B0HSJS6GG2"
+  },
+  {
+    "slug": "memory-match",
+    "title": "Memory Match",
+    "category": "Puzzle",
+    "tagline": "Train visual recall across card pairs and board layouts.",
+    "package": "online.progvision.memorymatch",
+    "phonepe": "https://indusapp.store/qe7qckub",
+    "amazon": null
+  },
+  {
+    "slug": "merge-fruits",
+    "title": "Merge Fruits",
+    "category": "Puzzle",
+    "tagline": "Drop and merge delicious fruits into giant watermelons.",
+    "package": "online.progvision.mergefruits",
+    "phonepe": "https://indusapp.store/lb1qs6ud",
+    "amazon": "https://www.amazon.com/gp/product/B0H964YLSV"
+  },
+  {
+    "slug": "bubble-shooter",
+    "title": "Bubble Shooter",
+    "category": "Arcade",
+    "tagline": "Aim and pop vibrant color bubbles in high-speed arcade action.",
+    "package": "online.progvision.bubbleshooter",
+    "phonepe": "https://indusapp.store/huqn42xv",
+    "amazon": "https://www.amazon.com/gp/product/B0HSJS5KB1"
+  },
+  {
+    "slug": "neon-runner",
+    "title": "Neon Runner",
+    "category": "Arcade",
+    "tagline": "Dash through vibrant synthwave tracks dodging futuristic barriers.",
+    "package": "online.progvision.neonrunner",
+    "phonepe": "https://indusapp.store/wsu3ymj0",
+    "amazon": null
+  },
+  {
+    "slug": "gk-quiz",
+    "title": "GK Quiz",
+    "category": "Quiz",
+    "tagline": "Sharpen general knowledge across geography, history, and culture.",
+    "package": "online.progvision.gkquiz",
+    "phonepe": "https://indusapp.store/htnjhj40",
+    "amazon": "https://www.amazon.com/gp/product/B0HLMFRK4Y"
+  },
+  {
+    "slug": "movie-quiz",
+    "title": "Movie Quiz",
+    "category": "Quiz",
+    "tagline": "Test cinema knowledge across blockbusters, actors, and Oscars.",
+    "package": "online.progvision.moviequiz",
+    "phonepe": "https://indusapp.store/1gn4stn9",
+    "amazon": "https://www.amazon.com/gp/product/B0HSRXDZ2T"
+  },
+  {
+    "slug": "science-quiz",
+    "title": "Science Quiz",
+    "category": "Quiz",
+    "tagline": "Explore physics, chemistry, biology, and astronomy wonders.",
+    "package": "online.progvision.sciencequiz",
+    "phonepe": "https://indusapp.store/v875u5xp",
+    "amazon": "https://www.amazon.com/gp/product/B0HSRSKLCT"
+  },
+  {
+    "slug": "tech-quiz",
+    "title": "Tech Quiz",
+    "category": "Quiz",
+    "tagline": "Test knowledge on computers, algorithms, hardware, and web tech.",
+    "package": "online.progvision.techquiz",
+    "phonepe": null,
+    "amazon": "https://www.amazon.com/gp/product/B0HSNMCZ1X"
+  },
+  {
+    "slug": "word-quiz",
+    "title": "Word Quiz",
+    "category": "Quiz",
+    "tagline": "Expand vocabulary, synonyms, idioms, and anagram mastery.",
+    "package": "online.progvision.wordquiz",
+    "phonepe": "https://indusapp.store/jby7vg57",
+    "amazon": "https://www.amazon.com/gp/product/B0HSPMBMGL"
+  },
+  {
+    "slug": "coding-puzzles",
+    "title": "Coding Puzzles",
+    "category": "Learning",
+    "tagline": "Guide algorithms and solve sequential logic brain teasers.",
+    "package": "online.progvision.codingpuzzles",
+    "phonepe": "https://indusapp.store/7lucfs9k",
+    "amazon": "https://www.amazon.com/gp/product/B0H4ZZYDMF"
+  },
+  {
+    "slug": "math-adventure",
+    "title": "Math Adventure",
+    "category": "Learning",
+    "tagline": "Journey through arithmetic challenges and mental math quests.",
+    "package": "online.progvision.mathadventure",
+    "phonepe": "https://indusapp.store/vqq8azht",
+    "amazon": "https://www.amazon.com/gp/product/B0HSS1TZ9B"
+  },
+  {
+    "slug": "shape-colour-learning",
+    "sourceSlug": "shape-and-colour-learning",
+    "title": "Shape and Colour Learning",
+    "category": "Learning",
+    "tagline": "Interactive discovery of geometric shapes and vibrant palettes.",
+    "package": "online.progvision.shapeandcolourlearning",
+    "phonepe": "https://indusapp.store/k948x1hz",
+    "amazon": "https://www.amazon.com/gp/product/B0HRWYK6V4"
+  },
+  {
+    "slug": "spelling-bee",
+    "title": "Spelling Bee",
+    "category": "Learning",
+    "tagline": "Form words from letter combs to build reading fluency.",
+    "package": "online.progvision.spellingbee",
+    "phonepe": "https://indusapp.store/6hbheded",
+    "amazon": "https://www.amazon.com/gp/product/B0HSRVSR87"
+  },
+  {
+    "slug": "bubble-wrap-pop",
+    "title": "Bubble Wrap Pop",
+    "category": "Relax",
+    "tagline": "Satisfying tactile popping sensation with crisp feedback.",
+    "package": "online.progvision.bubblewrappop",
+    "phonepe": "https://indusapp.store/o4z8kud8",
+    "amazon": "https://www.amazon.com/gp/product/B0HNGX1V26"
+  },
+  {
+    "slug": "pop-it-fidget",
+    "title": "Pop It Fidget",
+    "category": "Relax",
+    "tagline": "Sensory dimple pop simulation designed for calm and mindfulness.",
+    "package": "online.progvision.popitfidget",
+    "phonepe": "https://indusapp.store/hdut3rrb",
+    "amazon": "https://www.amazon.com/gp/product/B0HPHX4GM9"
+  },
+  {
+    "slug": "slime-simulator",
+    "title": "Slime Simulator",
+    "category": "Relax",
+    "tagline": "Smooth, stretchable, realistic tactile physics simulation.",
+    "package": "online.progvision.slimesimulator",
+    "phonepe": "https://indusapp.store/ontv6enx",
+    "amazon": "https://www.amazon.com/gp/product/B0HSJ3JZ95"
+  },
+  {
+    "slug": "smash-stress-balls",
+    "title": "Smash Stress Balls",
+    "category": "Relax",
+    "tagline": "Relieve tension with squishy, responsive elastic balls.",
+    "package": "online.progvision.smashstressballs",
+    "phonepe": "https://indusapp.store/irw4xleo",
+    "amazon": "https://www.amazon.com/gp/product/B0HSK5DP5K"
+  },
+  {
+    "slug": "zen-sand-garden",
+    "title": "Zen Sand Garden",
+    "category": "Relax",
+    "tagline": "Rake serene patterns into pristine sand with tranquil ambience.",
+    "package": "online.progvision.zensandgarden",
+    "phonepe": "https://indusapp.store/ekhr5wpg",
+    "amazon": "https://www.amazon.com/gp/product/B0HNKDG5GR"
+  }
+]

@@ -1,177 +1,774 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProgVision Playables - HTML5 Games Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ProgVision Games — Instant-play HTML5 games, built to just work.</title>
+  <meta name="description" content="Discover 20 instant-play HTML5 games by ProgVision. Fast, lightweight, free browser games across Puzzle, Arcade, Quiz, Learning, and Relaxation." />
+  <link rel="canonical" href="https://progvision.online/" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://progvision.online/" />
+  <meta property="og:title" content="ProgVision Games — Instant-play HTML5 games, built to just work." />
+  <meta property="og:description" content="Play 20 lightweight, high-performance HTML5 browser games developed by ProgVision. No installation, no sign-up." />
+  <meta property="og:image" content="https://progvision.online/assets/og-image.jpg" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://progvision.online/" />
+  <meta name="twitter:title" content="ProgVision Games" />
+  <meta name="twitter:description" content="Instant-play HTML5 games, built to just work. Free browser gaming by ProgVision." />
+  <meta name="twitter:image" content="https://progvision.online/assets/og-image.jpg" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#F7F9FC" />
+
+  <!-- Fonts & Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://progvision.online/#organization",
+        "name": "ProgVision",
+        "url": "https://progvision.online",
+        "logo": "https://progvision.online/assets/logo.png",
+        "description": "MSME-registered engineering and game development studio based in Andhra Pradesh, India."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://progvision.online/#website",
+        "url": "https://progvision.online",
+        "name": "ProgVision Games",
+        "publisher": { "@id": "https://progvision.online/#organization" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "ProgVision Instant-Play HTML5 Games",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Block Puzzle", "url": "https://progvision.online/games/block-puzzle/" },
+          { "@type": "ListItem", "position": 2, "name": "Merge Fruits", "url": "https://progvision.online/games/merge-fruits/" },
+          { "@type": "ListItem", "position": 3, "name": "Memory Match", "url": "https://progvision.online/games/memory-match/" },
+          { "@type": "ListItem", "position": 4, "name": "Bubble Shooter", "url": "https://progvision.online/games/bubble-shooter/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0b1329;
-      color: #ffffff;
-      padding: 40px 20px;
+    :root {
+      --bg: #F7F9FC;
+      --card: #FFFFFF;
+      --ink: #0F1B33;
+      --muted: #5B6779;
+      --line: #E3E8F0;
+      --accent: #F26A1B;
+      --secondary: #1F5FA8;
+      --tint: #FFF1E7;
+      --radius: 16px;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    .header {
-      max-width: 1100px;
-      margin: 0 auto 36px auto;
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      height: 68px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--secondary);
+    }
+
+    .contact-btn {
+      background: var(--tint);
+      color: var(--accent) !important;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-weight: 700 !important;
+      border: 1px solid rgba(242, 106, 27, 0.2);
+    }
+
+    .contact-btn:hover {
+      background: rgba(242, 106, 27, 0.15);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 40px;
       text-align: center;
     }
-    h1 {
-      font-size: 2.4rem;
+
+    .pill-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(242, 106, 27, 0.25);
+      margin-bottom: 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
       font-weight: 800;
-      color: #f97316;
-      margin-bottom: 8px;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 800px;
+      margin: 0 auto 16px;
     }
-    p {
-      color: #94a3b8;
-      font-size: 1.1rem;
+
+    .hero h1 span.orange-highlight {
+      color: var(--accent);
     }
-    .grid {
-      max-width: 1100px;
-      margin: 0 auto;
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+    }
+
+    a.store-badge:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(242, 106, 27, 0.12);
+    }
+
+    .badge-star {
+      color: #F59E0B;
+      font-size: 14px;
+    }
+
+    /* Category Filter Chips */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .chip.active {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+      box-shadow: 0 2px 8px rgba(31, 95, 168, 0.25);
+    }
+
+    /* Game Cards Grid */
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
     }
-    .card {
-      background: #172554;
-      border: 1px solid #1e3a8a;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-decoration: none;
-      color: inherit;
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 140px;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      cursor: pointer;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #f97316;
-      box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.25);
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(242, 106, 27, 0.08), 0 2px 6px rgba(0,0,0,0.03);
     }
-    .card-title {
-      font-size: 1.25rem;
+
+    .card-top {
+      margin-bottom: 20px;
+    }
+
+    .card-category {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
-      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--muted);
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
     }
-    .card-btn {
-      margin-top: 16px;
-      color: #f97316;
+
+    .game-card[data-category="Puzzle"] .card-category { color: #8B5CF6; background: #F5F3FF; border-color: #DDD6FE; }
+    .game-card[data-category="Arcade"] .card-category { color: #EC4899; background: #FDF2F8; border-color: #FBCFE8; }
+    .game-card[data-category="Quiz"] .card-category { color: var(--secondary); background: #EFF6FF; border-color: #BFDBFE; }
+    .game-card[data-category="Learning"] .card-category { color: #10B981; background: #ECFDF5; border-color: #A7F3D0; }
+    .game-card[data-category="Relax"] .card-category { color: #F59E0B; background: #FFFBEB; border-color: #FDE68A; }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card-tagline {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .play-btn {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.15s ease;
+    }
+
+    .game-card:hover .play-btn {
+      gap: 9px;
+    }
+
+    .card-store-icons {
+      display: flex;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
       font-weight: 600;
-      font-size: 0.95rem;
+    }
+
+    .card-store-icons span {
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+
+    /* About Strip */
+    .about-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 64px 0;
+      margin-bottom: 60px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .about-col h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .about-col p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg);
+      padding: 50px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand {
+      max-width: 380px;
+    }
+
+    .footer-brand p {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer-links-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .footer-col a:hover {
+      color: var(--secondary);
+    }
+
+    .trademark-notice {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links li:not(:last-child):not(:first-child) {
+        display: none;
+      }
+      .footer-top {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>ProgVision Games Portfolio</h1>
-    <p>Live, lightweight HTML5 games ready for YouTube Playables, web, and mobile instant play.</p>
-  </div>
-  <div class="grid">
-    
-      <a href="./block-puzzle/" class="card">
-        <div class="card-title">Block Puzzle</div>
-        <div class="card-btn">Play Now &rarr;</div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="ProgVision Games Homepage">
+        <img src="/assets/logo.png" alt="ProgVision" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-title">ProgVision</span>
+          <span class="brand-badge">GAMES</span>
+        </div>
       </a>
-    
-      <a href="./bubble-shooter/" class="card">
-        <div class="card-title">Bubble Shooter</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./bubble-wrap-pop/" class="card">
-        <div class="card-title">Bubble Wrap Pop</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./coding-puzzles/" class="card">
-        <div class="card-title">Coding Puzzles</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./color-sort/" class="card">
-        <div class="card-title">Color Sort</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./gk-quiz/" class="card">
-        <div class="card-title">GK Quiz</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./math-adventure/" class="card">
-        <div class="card-title">Math Adventure</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./memory-match/" class="card">
-        <div class="card-title">Memory Match</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./merge-fruits/" class="card">
-        <div class="card-title">Merge Fruits</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./movie-quiz/" class="card">
-        <div class="card-title">Movie Quiz</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./neon-runner/" class="card">
-        <div class="card-title">Neon Runner</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./pop-it-fidget/" class="card">
-        <div class="card-title">Pop It Fidget</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./science-quiz/" class="card">
-        <div class="card-title">Science Quiz</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./shape-and-colour-learning/" class="card">
-        <div class="card-title">Shape and Colour Learning</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./slime-simulator/" class="card">
-        <div class="card-title">Slime Simulator</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./smash-stress-balls/" class="card">
-        <div class="card-title">Smash Stress Balls</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./spelling-bee/" class="card">
-        <div class="card-title">Spelling Bee</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./tech-quiz/" class="card">
-        <div class="card-title">Tech Quiz</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./word-quiz/" class="card">
-        <div class="card-title">Word Quiz</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-      <a href="./zen-sand-garden/" class="card">
-        <div class="card-title">Zen Sand Garden</div>
-        <div class="card-btn">Play Now &rarr;</div>
-      </a>
-    
-  </div>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#games">Games</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="https://progvision.online/contact" class="contact-btn" target="_blank" rel="noopener">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="pill-hero">
+        <span>By ProgVision &bull; Free &bull; No sign-up</span>
+      </div>
+      <h1>
+        Instant-play <span class="orange-highlight">HTML5 games</span>, built to just work.
+      </h1>
+      <p class="hero-sub">
+        Explore 20 fast, lightweight browser games crafted for high performance across all mobile and desktop screens. Developed and published by ProgVision.
+      </p>
+
+      <!-- Store Badges -->
+      <div class="store-badges">
+        <a id="phonepe-badge" class="store-badge" href="https://indusapp.store/" target="_blank" rel="noopener" title="Browse ProgVision games on PhonePe Indus Appstore">
+          <span class="badge-star">&#9733;</span>
+          <span>Featured on the PhonePe App Store</span>
+        </a>
+        <a id="amazon-badge" class="store-badge" href="https://www.amazon.com/s?k=ProgVision" target="_blank" rel="noopener" title="Browse ProgVision games on Amazon Appstore">
+          <span class="badge-star">&#9733;</span>
+          <span>Featured on the Amazon Appstore</span>
+        </a>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="filter-container" role="tablist" aria-label="Filter games by category">
+        <button type="button" class="chip active" data-category="All" role="tab" aria-selected="true">All (20)</button>
+        <button type="button" class="chip" data-category="Puzzle" role="tab" aria-selected="false">Puzzle (4)</button>
+        <button type="button" class="chip" data-category="Arcade" role="tab" aria-selected="false">Arcade (2)</button>
+        <button type="button" class="chip" data-category="Quiz" role="tab" aria-selected="false">Quiz (5)</button>
+        <button type="button" class="chip" data-category="Learning" role="tab" aria-selected="false">Learning (4)</button>
+        <button type="button" class="chip" data-category="Relax" role="tab" aria-selected="false">Relax (5)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games Grid -->
+  <main id="games" class="container">
+    <div class="games-grid" id="games-container" aria-live="polite">
+      <!-- Generated via JS from games.json -->
+    </div>
+  </main>
+
+  <!-- About Strip -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-col">
+        <h3>&#128736; Developed by ProgVision</h3>
+        <p>ProgVision is an MSME-registered engineering studio headquartered in Andhra Pradesh, India. We build robust, production-grade applications and interactive digital media with meticulous attention to speed and privacy.</p>
+      </div>
+      <div class="about-col">
+        <h3>&#128722; Available on App Stores</h3>
+        <p>Our titles are certified and published on leading application marketplaces including the PhonePe Indus Appstore and Amazon Appstore, providing safe, verified gaming on Android devices.</p>
+      </div>
+      <div class="about-col">
+        <h3>&#9889; Light and Fast</h3>
+        <p>Engineered with zero server dependencies, instant client-side local caching, and lightweight assets to achieve under 2s load times on 4G networks without battery or memory drain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="/assets/logo.png" alt="ProgVision" width="34" height="34" />
+            <div class="brand-text">
+              <span class="brand-title">ProgVision</span>
+              <span class="brand-badge">GAMES</span>
+            </div>
+          </div>
+          <p>
+            Instant-play HTML5 games built to just work. Developed and published by ProgVision, an MSME-registered engineering studio in Andhra Pradesh, India.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms of Use</a></li>
+              <li><a href="/children">Children's Privacy</a></li>
+              <li><a href="/disclaimer">Disclaimer</a></li>
+              <li><a href="/refund">Refund Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="#games" onclick="setCategoryFilter('Puzzle')">Puzzle Games</a></li>
+              <li><a href="#games" onclick="setCategoryFilter('Arcade')">Arcade Games</a></li>
+              <li><a href="#games" onclick="setCategoryFilter('Quiz')">Knowledge Quizzes</a></li>
+              <li><a href="#games" onclick="setCategoryFilter('Learning')">Learning & Coding</a></li>
+              <li><a href="#games" onclick="setCategoryFilter('Relax')">Relaxation & Fidget</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="mailto:support@progvision.online">support@progvision.online</a></li>
+              <li><a href="https://progvision.online/contact" target="_blank" rel="noopener">Contact Desk</a></li>
+              <li><a href="https://progvision.online" target="_blank" rel="noopener">ProgVision Studio</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trademark Notice -->
+      <div class="trademark-notice">
+        PhonePe and Amazon Appstore are trademarks of their respective owners and are used only to identify where ProgVision apps are available.
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Games by ProgVision Digital. All rights reserved.</div>
+        <div>support@progvision.online &bull; Andhra Pradesh, India</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for Dynamic Filtering & Card Population -->
+  <script>
+    const GAME_BASE = "/games/";
+    let allGames = [];
+
+    // Filter Chips
+    function setupFilters() {
+      const chips = document.querySelectorAll('.chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('active');
+            c.setAttribute('aria-selected', 'false');
+          });
+          chip.classList.add('active');
+          chip.setAttribute('aria-selected', 'true');
+          const cat = chip.dataset.category;
+          renderGames(cat);
+        });
+      });
+    }
+
+    window.setCategoryFilter = function(category) {
+      const target = document.querySelector(`.chip[data-category="${category}"]`);
+      if (target) target.click();
+    };
+
+    function renderGames(category) {
+      const container = document.getElementById('games-container');
+      container.innerHTML = '';
+      
+      const filtered = category === 'All' 
+        ? allGames 
+        : allGames.filter(g => g.category.toLowerCase() === category.toLowerCase());
+
+      filtered.forEach(game => {
+        const card = document.createElement('article');
+        card.className = 'game-card';
+        card.dataset.category = game.category;
+        
+        const gameUrl = `${GAME_BASE}${game.slug}/index.html`;
+
+        let storeTags = '';
+        if (game.phonepe) storeTags += '<span>PhonePe</span> ';
+        if (game.amazon) storeTags += '<span>Amazon</span> ';
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-category">${game.category}</span>
+            <h2 class="card-title">${game.title}</h2>
+            <p class="card-tagline">${game.tagline}</p>
+          </div>
+          <div class="card-bottom">
+            <a href="${gameUrl}" target="_blank" rel="noopener" class="play-btn" aria-label="Play ${game.title} now in a new tab">
+              Play Now <span>&rarr;</span>
+            </a>
+            <div class="card-store-icons">
+              ${storeTags}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a')) {
+            window.open(gameUrl, '_blank', 'noopener');
+          }
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // Load Games
+    fetch('/games.json')
+      .then(res => res.json())
+      .then(data => {
+        allGames = data;
+        renderGames('All');
+        setupFilters();
+      })
+      .catch(err => {
+        console.error('Failed to load games.json:', err);
+      });
+  </script>
 </body>
 </html>

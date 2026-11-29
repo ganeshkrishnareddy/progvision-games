@@ -1,0 +1,12 @@
+{
+  "appId": "ca-app-pub-2819324932859614~5220617521",
+  "childDirected": true,
+  "interstitialAdUnitId": "ca-app-pub-2819324932859614/7878570452",
+  "interstitialMinIntervalSeconds": 0,
+  "maxAdContentRating": "G",
+  "nonPersonalizedAdsOnly": true,
+  "rewardedAdUnitId": "ca-app-pub-2819324932859614/9227523170",
+  "testDeviceIds": [],
+  "testMode": false,
+  "underAgeOfConsent": true
+}

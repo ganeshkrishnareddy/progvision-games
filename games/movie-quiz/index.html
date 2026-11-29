@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>Movie Quiz</title>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-qnv9tbh9.css"><script type="module" crossorigin src="./assets/index-cd50p38k.js"></script><script>window.Capacitor={isNativePlatform:function(){return true},getPlatform:function(){return"android"},Plugins:{}};</script></head>
+  <body>
+
+<!-- ProgVision Official Game Topbar Overlay -->
+<div id="pv-game-bar" style="position:fixed;top:0;left:0;right:0;height:44px;background:#ffffff;border-bottom:1px solid #E3E8F0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:999999;font-family:Inter,system-ui,-apple-system,sans-serif;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="/" target="_self" style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#1F5FA8;text-decoration:none;padding:5px 10px;border-radius:8px;background:#F7F9FC;border:1px solid #E3E8F0;">
+      <span>&larr;</span> All games
+    </a>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <img src="/assets/logo.png" alt="ProgVision" style="width:22px;height:22px;border-radius:50%;object-fit:contain;" />
+      <span style="font-size:13px;font-weight:700;color:#0F1B33;">ProgVision</span>
+      <span style="font-size:9px;font-weight:800;letter-spacing:1px;color:#F26A1B;background:#FFF1E7;padding:1px 5px;border-radius:4px;">GAMES</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button id="pv-mute-btn" type="button" onclick="window.pvToggleMute && window.pvToggleMute()" style="font-size:12px;font-weight:600;color:#5B6779;background:#F7F9FC;border:1px solid #E3E8F0;padding:4px 10px;border-radius:8px;cursor:pointer;">&#128266; Sound</button>
+    <button id="pv-restart-btn" type="button" onclick="window.location.reload()" style="font-size:12px;font-weight:600;color:#5B6779;background:#F7F9FC;border:1px solid #E3E8F0;padding:4px 10px;border-radius:8px;cursor:pointer;">&#8635; Restart</button>
+  </div>
+</div>
+<script>
+  window.pvToggleMute = function() {
+    var key = 'progvision-sound-on';
+    try {
+      var cur = localStorage.getItem(key);
+      var next = (cur === 'off') ? 'on' : 'off';
+      localStorage.setItem(key, next);
+      var btn = document.getElementById('pv-mute-btn');
+      if (btn) btn.innerHTML = (next === 'off') ? '&#128263; Muted' : '&#128266; Sound';
+    } catch(e){}
+  };
+</script>
+<style>
+  body { padding-top: 44px !important; box-sizing: border-box !important; }
+</style>
+
+
+    <div
+      data-generated-space-root=""
+      data-generated-space-slug="movie-quiz"
+    ></div>
+  </body>
+</html>

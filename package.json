@@ -1,0 +1,12 @@
+{
+  "name": "progvision-games",
+  "version": "1.0.0",
+  "description": "ProgVision Games — Instant-play HTML5 games, built to just work.",
+  "scripts": {
+    "test:games": "node test_games.js",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
